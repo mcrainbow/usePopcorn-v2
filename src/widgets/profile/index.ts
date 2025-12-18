@@ -1,0 +1,6 @@
+export { ProfileSidebar } from './ui/ProfileSidebar'
+export { ProfileContent } from './ui/ProfileContent'
+export { ProfileInformationTab } from './ui/ProfileInformationTab'
+export { ProfileSettingsTab } from './ui/ProfileSettingsTab'
+export { ProfileEditTab } from './ui/ProfileEditTab'
+export { ProfileSidebarItems } from './model/types'

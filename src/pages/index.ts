@@ -1,0 +1,5 @@
+export { LogInPageComponent } from './log-in-page/ui/LogInPage'
+export { MoviePage } from './movie-page/ui/MoviePage'
+export { FavouritePage } from './favourite-movies/ui/FavouritePage'
+export { SignUpPage } from './sign-up/ui/SignUpPage'
+export { ProfilePage } from './profile-page/ui/ProfilePage'
