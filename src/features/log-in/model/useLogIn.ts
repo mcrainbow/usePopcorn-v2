@@ -1,12 +1,10 @@
 // pages/login/api/useLogIn.ts
 import { useMutation } from '@tanstack/react-query'
-import { logIn } from '../api/logInResponse' // ← Импортируешь функцию
+import { logInUserAPI } from '../api/logInResponse' // ← Импортируешь функцию
 import { useNavigate } from 'react-router-dom'
-import { logInUser } from '@entities/user'
+import { getUserInformationAPI } from '../../../entities/user/api/getUserInformation'
+import { setUserInformation } from '../../../entities/user/model/userSlice'
 import { useDispatch } from 'react-redux'
-import type { UserAuthResponse } from '@/entities/user/model/types'
-import { fetchUserFavouriteMovies } from '@entities/movies'
-import { getUserInformation } from '@entities/user'
 
 export function useLogIn() {
   const navigate = useNavigate()
@@ -14,26 +12,19 @@ export function useLogIn() {
 
   return useMutation({
     mutationFn: ({ email, password }: { email: string; password: string }) =>
-      logIn(email, password),
+      logInUserAPI(email, password),
 
-    onSuccess: async (user: UserAuthResponse) => {
-      try {
-        const favouriteMovies = await fetchUserFavouriteMovies(user.uid)
-        const userInformation = await getUserInformation(user.uid)
-        console.log(userInformation)
-        dispatch(
-          logInUser({
-            uid: user.uid,
-            email: user.email || '',
-            displayName: userInformation?.displayName || '',
-            favouriteMovies: favouriteMovies || [],
-            photoURL: userInformation?.photoURL || '',
-          })
-        )
-      } catch (error) {
-        console.log(error)
-      }
-      navigate('/')
+    onSuccess: async (data) => {
+      const userData = await getUserInformationAPI(data.user?.id)
+      dispatch(
+        setUserInformation({
+          uid: userData.id,
+          email: userData.email,
+          displayName: userData.display_name,
+          photoURL: userData.photo_url,
+        })
+      )
+      navigate('/profile')
     },
 
     onError: (error: Error) => {

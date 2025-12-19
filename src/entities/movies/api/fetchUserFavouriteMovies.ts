@@ -1,36 +1,24 @@
-import { db } from '@shared/config'
-import { collection, getDocs } from 'firebase/firestore'
+import { supabase } from '@shared/config'
 
-type FavouriteMovie = {
-  id: number
-  name: string
-  year: number
-  poster: string
-}
-
-export async function fetchUserFavouriteMovies(userId: string) {
-  if (!userId) {
+export async function fetchUserFavouriteMovies(userUid: string) {
+  if (!userUid) {
     throw new Error('User ID is required to fetch favourite movies')
   }
 
-  try {
-    const res = await getDocs(
-      collection(db, 'users', userId, 'favouriteMovies')
-    )
+  const { data, error } = await supabase
+    .from('favourite_movies')
+    .select('*')
+    .eq('user_uid', userUid)
 
-    const movies: FavouriteMovie[] = res.docs.map((doc) => {
-      const data = doc.data()
-      return {
-        id: data.id as number,
-        name: data.name as string,
-        year: data.year as number,
-        poster: data.poster as string,
-      }
-    })
+  if (error) throw new Error(error.message)
 
-    return movies
-  } catch (err) {
-    console.error(err)
-    throw err
-  }
+  // Преобразуем данные из Supabase в формат, ожидаемый компонентом
+  return (
+    data?.map((movie) => ({
+      id: movie.movie_id,
+      name: movie.movie_name,
+      year: movie.movie_year,
+      poster: movie.movie_poster,
+    })) || []
+  )
 }

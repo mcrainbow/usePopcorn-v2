@@ -1,4 +1,4 @@
-export function StarRaiting({ rating = 0.5 }: { rating?: number }) {
+function StarRating({ rating = 0.5 }: { rating?: number }) {
   const fillPercentage = Math.max(0, Math.min(1, rating))
 
   return (
@@ -36,3 +36,5 @@ export function StarRaiting({ rating = 0.5 }: { rating?: number }) {
     </div>
   )
 }
+
+export { StarRating }

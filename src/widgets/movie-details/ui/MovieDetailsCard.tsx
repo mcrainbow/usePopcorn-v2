@@ -9,8 +9,8 @@ import {
 import { AddToFavouriteButton } from '@features/favourite-movie'
 import { useSelector } from 'react-redux'
 import {
-  StarRaitingWrapper,
-  useGetUserMovieRaiting,
+  StarRatingWrapper,
+  useGetUserMovieRating,
 } from '@features/movie-raiting'
 
 export function MovieDetailsCard({
@@ -19,20 +19,16 @@ export function MovieDetailsCard({
   movie: MovieDetails | undefined
 }) {
   const { uid } = useSelector((state: RootState) => state.user)
-  const { favouriteMovies } = useSelector((state: RootState) => state.user)
 
-  const { data: userMovieRaiting } = useGetUserMovieRaiting({
+  const { data: userMovieRating } = useGetUserMovieRating({
     uid: uid,
     movieId: movie?.id,
   })
 
   if (!movie) return null
-  const isFavourite = favouriteMovies.some(
-    (favMovie) => favMovie.id === movie.id
-  )
 
   // Безопасно получаем рейтинг из данных
-  const currentRating = userMovieRaiting?.rating ?? 0
+  const currentRating = userMovieRating?.rating ?? 0
 
   return (
     <>
@@ -43,10 +39,10 @@ export function MovieDetailsCard({
           <MovieActorsSection persons={movie.persons} />
           <AddToFavouriteButton
             movie={movie as MovieDetails}
-            isFavourite={isFavourite}
+            isFavourite={false}
             className="w-fit"
           />
-          <StarRaitingWrapper
+          <StarRatingWrapper
             key={`rating-${uid}-${movie?.id}`}
             uid={uid}
             movieId={movie?.id}

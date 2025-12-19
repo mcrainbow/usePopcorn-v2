@@ -1,19 +1,21 @@
-import { auth } from '@shared/config'
-import { createUserWithEmailAndPassword } from 'firebase/auth'
+import { supabase } from '@shared/config'
 
-export async function signUp(email: string, password: string) {
+export async function signUpUserAPI(email: string, password: string) {
   try {
-    const userCredential = await createUserWithEmailAndPassword(
-      auth,
+    const { data, error } = await supabase.auth.signUp({
       email,
-      password
-    )
-    console.log(userCredential.user)
-    return userCredential.user
+      password,
+    })
+
+    if (error) {
+      throw new Error(error.message)
+    }
+
+    return data
   } catch (error) {
     if (error instanceof Error) {
       throw new Error(error.message)
     }
-    throw new Error('An unknown error occurred')
+    throw new Error('An unknown error occurred while signing up')
   }
 }

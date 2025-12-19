@@ -1,27 +1,17 @@
-import { signUp } from '../api/SignUpResponse'
+import { signUpUserAPI } from '../api/SignUpResponse'
 import { useMutation } from '@tanstack/react-query'
-import type { UserAuthResponse } from '@/entities/user/model/types'
-import { logInUser } from '@entities/user'
-import { useDispatch } from 'react-redux'
-import { fetchUserFavouriteMovies } from '@entities/movies'
+import { useNavigate } from 'react-router-dom'
 
 export function useSignUp() {
-  const dispatch = useDispatch()
+  const navigate = useNavigate()
+
   return useMutation({
     mutationFn: ({ email, password }: { email: string; password: string }) =>
-      signUp(email, password),
-    onSuccess: async (user: UserAuthResponse) => {
+      signUpUserAPI(email, password),
+    onSuccess: async (user) => {
       try {
-        const favouriteMovies = await fetchUserFavouriteMovies(user.uid)
-        dispatch(
-          logInUser({
-            uid: user.uid,
-            email: user.email || '',
-            displayName: '',
-            favouriteMovies: favouriteMovies || [],
-            photoURL: '',
-          })
-        )
+        console.log(user)
+        navigate('/profile')
       } catch (error) {
         console.log(error)
       }

@@ -1,27 +1,14 @@
-// features/auth/api/authAPI.ts
-import { onAuthStateChanged } from 'firebase/auth'
-import { auth } from '@shared/config'
-import type { UserAuthResponse } from '../model/types'
+import { supabase } from '@shared/config'
+import type { User } from '@supabase/supabase-js'
 
-export const initializeAuth = (): Promise<UserAuthResponse | null> => {
-  return new Promise((resolve) => {
-    // onAuthStateChanged слушает изменения состояния авторизации
-    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
-      if (firebaseUser) {
-        // Юзер авторизирован
-        const user: UserAuthResponse = {
-          uid: firebaseUser.uid,
-          email: firebaseUser.email,
-          displayName: firebaseUser.displayName,
-        }
-        resolve(user)
-      } else {
-        // Юзер не авторизирован
-        resolve(null)
-      }
+export const initializeAuth = async (): Promise<User | null> => {
+  // Получаем текущую сессию при инициализации
+  const { data, error } = await supabase.auth.getSession()
 
-      // Отписываемся после первой проверки
-      unsubscribe()
-    })
-  })
+  if (error) {
+    console.error('Error getting session:', error)
+    throw error
+  }
+
+  return data.session?.user ?? null
 }

@@ -1,14 +1,14 @@
-import { doc, getDoc } from 'firebase/firestore'
-import { db } from '@shared/config'
+import { supabase } from '@shared/config'
 
-export async function getUserInformation(uid: string) {
-  try {
-    const user = await getDoc(doc(db, 'users', uid))
-    return user.data()
-  } catch (error) {
-    if (error instanceof Error) {
-      throw new Error(error.message)
-    }
-    throw new Error('An unknown error occurred')
-  }
+export async function getUserInformationAPI(uid: string | undefined) {
+  if (!uid) return
+  const { data, error } = await supabase
+    .from('users')
+    .select('*')
+    .eq('id', uid)
+    .single()
+
+  if (error) throw new Error(error.message)
+
+  return data
 }

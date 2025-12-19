@@ -1,1 +1,1 @@
-export { auth, db, storage } from './firebaseConfig'
+export { supabase } from './supabaseConfig'

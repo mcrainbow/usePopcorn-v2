@@ -1,10 +1,9 @@
 import { useMutation } from '@tanstack/react-query'
-import { changeUserName } from '../../api/changeUserName'
+import { changeUserNameAPI } from '../../api/changeUserName'
 
-export function useChangeUserName() {
+export function useChangeUserName(name: string, uid: string) {
   return useMutation({
-    mutationFn: ({ uid, name }: { uid: string; name: string }) =>
-      changeUserName(uid, name),
+    mutationFn: () => changeUserNameAPI(name, uid),
     onSuccess: () => {},
     onError: (error) => {
       console.error(error)

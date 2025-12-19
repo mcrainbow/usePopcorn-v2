@@ -1,14 +1,17 @@
-import { doc, updateDoc } from 'firebase/firestore'
-import { db } from '@shared/config'
+import { supabase } from '@shared/config'
 
-export async function changeUserName(uid: string, name: string) {
-  try {
-    const user = await updateDoc(doc(db, 'users', uid), { displayName: name })
-    return user
-  } catch (error) {
-    if (error instanceof Error) {
-      throw new Error(error.message)
-    }
-    throw new Error('An unknown error occurred')
-  }
+export async function changeUserNameAPI(name: string, uid: string) {
+  // const { data: authData, error: authError } = await supabase.auth.updateUser({
+  //   data: { display_name: name },
+  // })
+
+  // if (authError) throw new Error(authError.message)
+
+  const { error: userError } = await supabase
+    .from('users')
+    .update({ display_name: name })
+    .eq('id', uid)
+    .select()
+
+  if (userError) throw new Error(userError.message)
 }

@@ -26,6 +26,7 @@ export function AddToFavouriteButton({
       year: movie.year,
     }
   )
+
   const { mutate: removeMovieFromFavourite, isPending: isPendingRemove } =
     useRemoveMovieFromFavourite(uid, movie.id)
 

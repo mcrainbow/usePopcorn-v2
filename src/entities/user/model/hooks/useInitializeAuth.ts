@@ -1,44 +1,58 @@
 // features/auth/model/useInitializeAuth.ts
-import { useQuery } from '@tanstack/react-query'
-import { initializeAuth, logInUser } from '@entities/user'
-import { useDispatch } from 'react-redux'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { initializeAuth, setUserInformation } from '@entities/user'
 import { useEffect } from 'react'
-import { useFetchUserFavouriteMovies } from './useFetchUserFavouriteMovies'
-import { useGetCurrentUserInformation } from './useGetCurrentUserInformation'
+import { supabase } from '@shared/config'
+import type { User } from '@supabase/supabase-js'
+import { getUserInformationAPI } from '@entities/user'
+import { useDispatch } from 'react-redux'
 
 export const useInitializeAuth = () => {
+  const queryClient = useQueryClient()
+  const dispatch = useDispatch()
   const { data, isLoading, error } = useQuery({
-    queryKey: ['auth', 'check'],
+    queryKey: ['auth', 'session'],
     queryFn: initializeAuth,
     staleTime: Infinity,
     retry: false,
   })
 
-  const { data: favouriteMovies } = useFetchUserFavouriteMovies(data?.uid || '')
-
-  const { data: userInformation } = useGetCurrentUserInformation(
-    data?.uid || ''
-  )
-  const dispatch = useDispatch()
+  const { data: userData } = useQuery({
+    queryKey: ['user', data?.id],
+    queryFn: () => getUserInformationAPI(data?.id),
+    enabled: !!data?.id,
+  })
 
   useEffect(() => {
-    if (
-      data !== undefined &&
-      data !== null &&
-      favouriteMovies !== undefined &&
-      userInformation !== undefined
-    ) {
+    // Подписываемся на изменения состояния авторизации
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      // Обновляем кеш React Query при изменении состояния авторизации
+      queryClient.setQueryData<User | null>(
+        ['auth', 'session'],
+        session?.user ?? null
+      )
+    })
+
+    // Отписываемся при размонтировании компонента
+    return () => {
+      subscription.unsubscribe()
+    }
+  }, [queryClient])
+
+  useEffect(() => {
+    if (userData) {
       dispatch(
-        logInUser({
-          uid: data.uid,
-          email: data.email || '',
-          displayName: userInformation?.displayName || '',
-          favouriteMovies: favouriteMovies || [],
-          photoURL: userInformation?.photoURL || '',
+        setUserInformation({
+          uid: userData.id,
+          email: userData.email,
+          displayName: userData.display_name,
+          photoURL: userData.photo_url,
         })
       )
     }
-  }, [data, dispatch, favouriteMovies, userInformation])
+  }, [userData, dispatch])
 
-  return { isLoading, error }
+  return { data, isLoading, error }
 }

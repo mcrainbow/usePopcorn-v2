@@ -7,10 +7,10 @@ import { useDispatch } from 'react-redux'
 export function ChangeNameProfileButton({ name }: { name: string }) {
   const dispatch = useDispatch()
   const { uid } = useSelector((state: RootState) => state.user)
-  const { mutate: changeUserName, isPending } = useChangeUserName()
+  const { mutate: changeUserName, isPending } = useChangeUserName(name, uid)
 
   function handleChangeName() {
-    changeUserName({ uid, name })
+    changeUserName()
     dispatch(updateUserDisplayName(name))
   }
 

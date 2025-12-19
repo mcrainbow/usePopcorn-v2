@@ -1,8 +1,8 @@
 import { useMutation } from '@tanstack/react-query'
 import { queryClient } from '@shared/api'
-import { setUserMovieRaiting } from '../api/setUserMovieRaiting'
+import { setUserMovieRating } from '../api/setUserMovieRating'
 
-export function useSetUserMovieRaiting({
+export function useSetUserMovieRating({
   uid,
   movieId,
   rating,
@@ -17,7 +17,8 @@ export function useSetUserMovieRaiting({
     { uid: string; movieId: number; rating: number }
   >({
     mutationFn: async () => {
-      await setUserMovieRaiting(uid, movieId, rating)
+      console.log(uid)
+      await setUserMovieRating(uid, movieId, rating)
     },
     onSuccess: () => {
       queryClient.invalidateQueries({

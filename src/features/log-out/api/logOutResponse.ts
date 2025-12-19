@@ -1,10 +1,12 @@
-import { auth } from '@shared/config'
-import { signOut } from 'firebase/auth'
+import { supabase } from '@shared/config'
 
-export async function logOut() {
+export async function logOutUserAPI() {
   try {
-    await signOut(auth)
+    await supabase.auth.signOut()
   } catch (error) {
-    console.error('Log out error:', error)
+    if (error instanceof Error) {
+      throw new Error(error.message)
+    }
+    throw new Error('An unknown error occurred while logging out')
   }
 }

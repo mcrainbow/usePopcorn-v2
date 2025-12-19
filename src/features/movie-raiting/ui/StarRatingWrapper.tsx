@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react'
-import { StarRaiting } from './StarRaiting'
+import { StarRating } from './StarRating'
 import { Button } from '@shared/components'
-import { useSetUserMovieRaiting } from '../model/useSetUserMovieRaiting'
+import { useSetUserMovieRating } from '../model/useSetUserMovieRating'
 
-export function StarRaitingWrapper({
+export function StarRatingWrapper({
   uid,
   movieId,
   rating,
@@ -19,14 +19,14 @@ export function StarRaitingWrapper({
     setSelectedRating(rating)
   }, [rating])
 
-  const { mutate: setUserMovieRaiting } = useSetUserMovieRaiting({
+  const { mutate: setUserMovieRating } = useSetUserMovieRating({
     uid: uid,
     movieId: movieId ?? 0,
     rating: selectedRating,
   })
 
   const handleSaveRating = () => {
-    setUserMovieRaiting({
+    setUserMovieRating({
       uid: uid,
       movieId: movieId ?? 0,
       rating: selectedRating,
@@ -113,7 +113,7 @@ export function StarRaitingWrapper({
               onClick={(e) => handleClick(index, e)}
               className="cursor-pointer"
             >
-              <StarRaiting rating={starRating} />
+              <StarRating rating={starRating} />
             </div>
           )
         })}

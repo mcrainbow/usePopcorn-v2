@@ -9,9 +9,24 @@ import type { RootState } from '@app/store/store'
 
 export function FavouriteMoviesWrapper() {
   const { uid } = useSelector((state: RootState) => state.user)
-  const { data: favouritesMovies, error } = useFetchUserFavouriteMovies(uid)
 
-  if (error || !favouritesMovies) return null
+  const {
+    data: favouritesMovies,
+    error,
+    isLoading,
+  } = useFetchUserFavouriteMovies(uid)
+
+  if (isLoading) {
+    return <div>Загрузка...</div>
+  }
+
+  if (error || !favouritesMovies) {
+    return null
+  }
+
+  if (favouritesMovies.length === 0) {
+    return <div>У вас пока нет избранных фильмов</div>
+  }
 
   return (
     <div>
