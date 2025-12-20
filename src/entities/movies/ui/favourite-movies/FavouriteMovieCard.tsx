@@ -12,7 +12,6 @@ export function FavouriteMovieCard({
   }
   button?: React.ReactNode
 }) {
-  console.log(movie)
   return (
     <div className="flex relative w-70 group">
       <Link

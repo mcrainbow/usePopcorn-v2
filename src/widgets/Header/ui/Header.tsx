@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux'
 import type { RootState } from '@app/store/store'
 
 export default function Header() {
-  const { isAuthenticated, displayName } = useSelector(
+  const { isAuthenticated, displayName, photoURL } = useSelector(
     (state: RootState) => state.user
   )
   return (
@@ -21,6 +21,7 @@ export default function Header() {
           {isAuthenticated ? <FavouriteLink /> : <LogOutButton />}
 
           <UserAvatar
+            imageUrl={photoURL}
             name={displayName || 'Unknown'}
             className="cursor-pointer border border-border"
           />

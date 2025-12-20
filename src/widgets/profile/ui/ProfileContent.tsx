@@ -20,5 +20,5 @@ export function ProfileContent({ activeTab }: ProfileContentProps) {
       content = <ProfileEditTab />
       break
   }
-  return content
+  return <div className="px-5">{content}</div>
 }

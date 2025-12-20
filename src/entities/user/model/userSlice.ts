@@ -25,9 +25,16 @@ export const userSlice = createSlice({
     updateUserDisplayName: (state, action) => {
       state!.displayName = action.payload
     },
+    updateUserAvatarUrl: (state, action) => {
+      state!.photoURL = action.payload
+    },
   },
 })
 
-export const { setUserInformation, logOutUser, updateUserDisplayName } =
-  userSlice.actions
+export const {
+  setUserInformation,
+  logOutUser,
+  updateUserDisplayName,
+  updateUserAvatarUrl,
+} = userSlice.actions
 export default userSlice.reducer

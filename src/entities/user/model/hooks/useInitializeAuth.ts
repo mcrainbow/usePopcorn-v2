@@ -48,7 +48,7 @@ export const useInitializeAuth = () => {
           uid: userData.id,
           email: userData.email,
           displayName: userData.display_name,
-          photoURL: userData.photo_url,
+          photoURL: userData.avatar_url,
         })
       )
     }

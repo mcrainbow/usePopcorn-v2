@@ -19,7 +19,7 @@ export function ProfileSidebar({
         <li
           className={cn(
             activeTab === ProfileSidebarItems.INFORMATION && avtiveClassName,
-            'py-2 px-2 rounded-lg'
+            'py-2 px-2 rounded-lg cursor-pointer'
           )}
           onClick={() => setActiveTab(ProfileSidebarItems.INFORMATION)}
         >
@@ -28,7 +28,7 @@ export function ProfileSidebar({
         <li
           className={cn(
             activeTab === ProfileSidebarItems.EDITING && avtiveClassName,
-            'py-2 px-2 rounded-lg'
+            'py-2 px-2 rounded-lg cursor-pointer'
           )}
           onClick={() => setActiveTab(ProfileSidebarItems.EDITING)}
         >
@@ -37,7 +37,7 @@ export function ProfileSidebar({
         <li
           className={cn(
             activeTab === ProfileSidebarItems.SETTINGS && avtiveClassName,
-            'py-2 px-2 rounded-lg'
+            'py-2 px-2 rounded-lg cursor-pointer'
           )}
           onClick={() => setActiveTab(ProfileSidebarItems.SETTINGS)}
         >
