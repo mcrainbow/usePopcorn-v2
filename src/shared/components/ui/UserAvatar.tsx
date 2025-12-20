@@ -3,8 +3,8 @@ import { cn } from '../../lib/utils'
 import { Avatar, AvatarFallback, AvatarImage } from '../shadcn/avatar'
 
 type UserAvatarProps = {
-  imageUrl?: string
-  name: string
+  imageUrl?: string | null
+  name?: string | null
   className?: string
 }
 

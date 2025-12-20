@@ -12,6 +12,7 @@ import {
   StarRatingWrapper,
   useGetUserMovieRating,
 } from '@features/movie-raiting'
+import MovieCommentsWrapper from '../../../features/movie-comments/ui/MovieCommentsWrapper'
 
 export function MovieDetailsCard({
   movie,
@@ -51,6 +52,7 @@ export function MovieDetailsCard({
         </div>
       </div>
       <MovieDetailsSimiliarMovies similarMovies={movie.similarMovies} />
+      <MovieCommentsWrapper movieId={movie.id} />
     </>
   )
 }
