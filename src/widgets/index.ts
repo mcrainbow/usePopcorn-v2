@@ -1,5 +1,7 @@
 export { default as Header } from './Header/ui/Header'
-export { default as AppLayout } from './app-layout/ui/AppLayout'
+export { AppLayoutMain } from './app-layout/ui/AppLayoutMain'
 export { MovieDetailsCard } from './movie-details'
 export { ProfileSidebar } from './profile'
 export { ProfileContent } from './profile'
+export { HeaderSecondary } from './Header/ui/HeaderSecondary'
+export { AppLayoutSecondary } from './app-layout/ui/AppLayoutSecondary'

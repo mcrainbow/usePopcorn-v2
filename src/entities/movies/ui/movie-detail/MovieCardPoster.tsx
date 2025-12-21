@@ -7,7 +7,7 @@ export function MovieCardPoster({
 }) {
   return (
     <div>
-      <img src={posterUrl} alt={movieName} />
+      <img src={posterUrl} alt={movieName} className="rounded-lg" />
     </div>
   )
 }

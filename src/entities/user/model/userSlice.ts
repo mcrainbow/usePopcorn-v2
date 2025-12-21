@@ -6,6 +6,7 @@ const initialState = {
   displayName: null,
   photoURL: null,
   isAuthenticated: false,
+  isInitializing: true,
 }
 
 export const userSlice = createSlice({
@@ -18,6 +19,10 @@ export const userSlice = createSlice({
       state.displayName = action.payload.displayName
       state.photoURL = action.payload.photoURL || null
       state.isAuthenticated = true
+      state.isInitializing = false
+    },
+    setInitializing: (state, action) => {
+      state.isInitializing = action.payload
     },
     logOutUser: () => {
       return initialState
@@ -36,5 +41,6 @@ export const {
   logOutUser,
   updateUserDisplayName,
   updateUserAvatarUrl,
+  setInitializing,
 } = userSlice.actions
 export default userSlice.reducer

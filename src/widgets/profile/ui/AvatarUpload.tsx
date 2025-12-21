@@ -60,7 +60,7 @@ export function AvatarUpload({
 
         {hasAvatar ? (
           <div className="relative">
-            <Avatar className="size-32">
+            <Avatar className="size-40">
               <AvatarImage src={photoURL} alt={name} />
               <AvatarFallback>{name.slice(0, 2).toUpperCase()}</AvatarFallback>
             </Avatar>

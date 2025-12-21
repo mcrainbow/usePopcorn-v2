@@ -11,8 +11,7 @@ const SearchDropdownResults = ({
 }) => {
   return (
     <>
-      <h2 className="text-lg font-bold">Результаты поиска</h2>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 mt-4">
         {movies.map((movie) => (
           <SearchDropdownResultItem
             key={movie.id}

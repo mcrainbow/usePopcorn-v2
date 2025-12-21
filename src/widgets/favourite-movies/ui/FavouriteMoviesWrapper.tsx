@@ -2,8 +2,11 @@ import {
   RemoveFromFavouriteCardButton,
   useFetchUserFavouriteMovies,
 } from '@features/favourite-movie'
-import { FavouriteMoviesList } from '@entities/movies'
-import { FavouriteMovieCard } from '@entities/movies'
+import {
+  FavouriteMoviesList,
+  FavouriteMovieCard,
+  FavouriteMovieCardSkeleton,
+} from '@entities/movies'
 import { useSelector } from 'react-redux'
 import type { RootState } from '@app/store/store'
 
@@ -17,7 +20,13 @@ export function FavouriteMoviesWrapper() {
   } = useFetchUserFavouriteMovies(uid)
 
   if (isLoading) {
-    return <div>Загрузка...</div>
+    return (
+      <FavouriteMoviesList>
+        {Array.from({ length: 8 }).map((_, index) => (
+          <FavouriteMovieCardSkeleton key={index} />
+        ))}
+      </FavouriteMoviesList>
+    )
   }
 
   if (error || !favouritesMovies) {

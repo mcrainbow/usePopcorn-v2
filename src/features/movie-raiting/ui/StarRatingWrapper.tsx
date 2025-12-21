@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { StarRating } from './StarRating'
-import { Button } from '@shared/components'
 import { useSetUserMovieRating } from '../model/useSetUserMovieRating'
+
+import { Check } from 'lucide-react'
+import { ToastContainer } from 'react-toastify'
 
 export function StarRatingWrapper({
   uid,
@@ -19,7 +21,7 @@ export function StarRatingWrapper({
     setSelectedRating(rating)
   }, [rating])
 
-  const { mutate: setUserMovieRating } = useSetUserMovieRating({
+  const { mutate: setUserMovieRating, isPending } = useSetUserMovieRating({
     uid: uid,
     movieId: movieId ?? 0,
     rating: selectedRating,
@@ -118,7 +120,24 @@ export function StarRatingWrapper({
           )
         })}
       </div>
-      <Button onClick={handleSaveRating}>Сохранить</Button>
+      <button
+        onClick={handleSaveRating}
+        className="w-fit cursor-pointer p-2 rounded-lg bg-primary hover:bg-primary/80 transition-colors duration-300 disabled:bg-primary/50 mb-1"
+        disabled={isPending}
+      >
+        <Check className="size-4 text-white" />
+      </button>
+      <ToastContainer
+        position="bottom-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
     </div>
   )
 }

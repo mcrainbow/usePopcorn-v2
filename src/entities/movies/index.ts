@@ -8,8 +8,10 @@ export { useFetchMovieById } from './model/hooks/useFetchMovieById'
 export { useFetchMoviesByName } from './model/hooks/useFetchMoviesByName'
 export { FavouriteMovieCard } from './ui/favourite-movies/FavouriteMovieCard'
 export { FavouriteMoviesList } from './ui/favourite-movies/FavouriteMoviesList'
+export { FavouriteMovieCardSkeleton } from './ui/favourite-movies/FavouriteMovieCardSkeleton'
 export {
   addMovieToFavourite,
   removeMovieFromFavourite,
 } from './api/setUserFavouriteMovies'
 export { fetchUserFavouriteMovies } from './api/fetchUserFavouriteMovies'
+export { useCheckIsMovieFavourite } from './model/hooks/useCheckIsMovieFavourite'

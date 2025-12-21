@@ -1,20 +1,18 @@
 import { createBrowserRouter } from 'react-router-dom'
-import { AppLayout } from '@widgets'
+import { AppLayoutMain, AppLayoutSecondary } from '@widgets'
 import { FavouritePage, LogInPageComponent, MoviePage } from '@pages'
 import { SignUpPage } from '@pages'
 import { ProfilePage } from '@pages'
+import { ProtectedRouteFromGuest } from './ProtectedRouteFromGuest'
+import { ProtectedRouteFromUser } from './ProtectedRouteFromUser'
 
 const router = createBrowserRouter([
   {
-    element: <AppLayout />,
+    element: <AppLayoutMain />,
     children: [
       {
         path: '/',
         element: <div>Hello World</div>,
-      },
-      {
-        path: '/log-in',
-        element: <LogInPageComponent />,
       },
       {
         path: '/movie/:id',
@@ -22,15 +20,40 @@ const router = createBrowserRouter([
       },
       {
         path: '/favourites',
-        element: <FavouritePage />,
-      },
-      {
-        path: '/sign-up',
-        element: <SignUpPage />,
+        element: (
+          <ProtectedRouteFromGuest>
+            <FavouritePage />
+          </ProtectedRouteFromGuest>
+        ),
       },
       {
         path: '/profile',
-        element: <ProfilePage />,
+        element: (
+          <ProtectedRouteFromGuest>
+            <ProfilePage />
+          </ProtectedRouteFromGuest>
+        ),
+      },
+    ],
+  },
+  {
+    element: <AppLayoutSecondary />,
+    children: [
+      {
+        path: '/log-in',
+        element: (
+          <ProtectedRouteFromUser>
+            <LogInPageComponent />
+          </ProtectedRouteFromUser>
+        ),
+      },
+      {
+        path: '/sign-up',
+        element: (
+          <ProtectedRouteFromUser>
+            <SignUpPage />
+          </ProtectedRouteFromUser>
+        ),
       },
     ],
   },

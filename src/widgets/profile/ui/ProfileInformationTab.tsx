@@ -10,12 +10,14 @@ export function ProfileInformationTab() {
   return (
     <div>
       <h2 className="text-2xl font-bold mb-6">Информация о пользователе</h2>
-      <div className="flex flex-col gap-4 px-4">
+      <div className="flex gap-8 px-4 items-center">
         <AvatarUpload photoURL={photoURL} name={displayName || 'User'} />
-        <p className="font-bold text-xl text-primary">
-          {displayName || 'User'}
-        </p>
-        <p className="text-muted-foreground text-lg">{email}</p>
+        <div className="flex flex-col gap-4">
+          <p className="font-bold text-2xl text-primary">
+            {displayName || 'User'}
+          </p>
+          <p className="text-muted-foreground text-xl">{email}</p>
+        </div>
       </div>
     </div>
   )

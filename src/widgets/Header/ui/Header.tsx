@@ -1,10 +1,10 @@
-import { Logo, UserAvatar } from '@shared/components'
+import { Button, Logo, UserAvatar } from '@shared/components'
 import { ThemeSwitcherButton } from '@features/theme-switcher'
 import { SearchMovieInputWithDropdown } from '@features/search-movie'
 import { FavouriteLink } from '@shared/components'
-import { LogOutButton } from '@features/log-out'
 import { useSelector } from 'react-redux'
 import type { RootState } from '@app/store/store'
+import { Link } from 'react-router-dom'
 
 export default function Header() {
   const { isAuthenticated, displayName, photoURL } = useSelector(
@@ -18,13 +18,26 @@ export default function Header() {
         <div className="flex items-center gap-4">
           <ThemeSwitcherButton />
 
-          {isAuthenticated ? <FavouriteLink /> : <LogOutButton />}
+          {isAuthenticated ? (
+            <FavouriteLink />
+          ) : (
+            <Button variant="default" className="cursor-pointer">
+              <Link
+                to="/log-in"
+                className="cursor-pointer font-bold text-gray-900"
+              >
+                Войти
+              </Link>
+            </Button>
+          )}
 
-          <UserAvatar
-            imageUrl={photoURL}
-            name={displayName || 'Unknown'}
-            className="cursor-pointer border border-border"
-          />
+          {isAuthenticated && (
+            <UserAvatar
+              imageUrl={photoURL}
+              name={displayName || 'Unknown'}
+              className="cursor-pointer border border-border"
+            />
+          )}
         </div>
       </div>
     </header>

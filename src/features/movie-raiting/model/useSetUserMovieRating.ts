@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { queryClient } from '@shared/api'
 import { setUserMovieRating } from '../api/setUserMovieRating'
+import { toast } from 'react-toastify'
 
 export function useSetUserMovieRating({
   uid,
@@ -24,6 +25,7 @@ export function useSetUserMovieRating({
       queryClient.invalidateQueries({
         queryKey: ['user', uid, 'userMovieRaitings', movieId.toString()],
       })
+      toast.success('Рейтинг сохранен')
     },
     onError: (error) => {
       console.error(error)

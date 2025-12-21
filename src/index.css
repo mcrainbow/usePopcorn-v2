@@ -39,6 +39,16 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  --bg-hero: url('https://fgbyfwkjcgsilfuruozc.supabase.co/storage/v1/object/public/backgrounds/SE-en-20251215-TRIFECTA-perspective_5636b130-3616-4f26-89c8-de0a4c660b08_large.jpg');
+}
+.bg-hero {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    var(--bg-hero);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  background-size: cover;
 }
 
 :root {
@@ -155,6 +165,38 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+@keyframes logo-pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bar-bounce {
+  0%,
+  40%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.5;
+  }
+  20% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-bar {
+  animation: bar-bounce 1s infinite ease-in-out;
 }
 
 /* ## Цветовая справка

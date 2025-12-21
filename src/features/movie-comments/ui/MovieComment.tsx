@@ -5,6 +5,9 @@ import {
   AvatarImage,
 } from '@shared/components/shadcn/avatar'
 import { ReplyCommentButton } from './ReplyCommentButton'
+import { DeleteCommentButton } from './DeleteCommentButton'
+import { useSelector } from 'react-redux'
+import type { RootState } from '@app/store/store'
 
 type MovieCommentProps = {
   comment: Comment
@@ -12,6 +15,10 @@ type MovieCommentProps = {
 }
 
 export default function MovieComment({ comment, movieId }: MovieCommentProps) {
+  const { uid } = useSelector((state: RootState) => state.user)
+  const isAuthor = uid === comment.user_uid
+  const isDeleted = comment.is_deleted
+
   return (
     <div className="flex flex-col gap-2">
       <div className="flex gap-2">
@@ -28,12 +35,23 @@ export default function MovieComment({ comment, movieId }: MovieCommentProps) {
         </div>
         <div className="flex flex-col gap-1 flex-1">
           <span className="text-lg font-bold">{comment.user.display_name}</span>
-          <p className="text-md">{comment.text}</p>
+          {isDeleted ? (
+            <p className="text-md text-muted-foreground italic">
+              Комментарий удален
+            </p>
+          ) : (
+            <p className="text-md">{comment.text}</p>
+          )}
         </div>
       </div>
-      <div className="pl-[68px]">
-        <ReplyCommentButton comment={comment} movieId={movieId} />
-      </div>
+      {!isDeleted && (
+        <div className="pl-[68px] flex items-center gap-2">
+          <ReplyCommentButton comment={comment} movieId={movieId} />
+          {isAuthor && (
+            <DeleteCommentButton commentId={comment.id} movieId={movieId} />
+          )}
+        </div>
+      )}
     </div>
   )
 }

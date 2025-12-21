@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import MovieDetailsSimiliarMoviesItem from './MovieDetailsSimiliarMoviesItem'
 
 export function MovieDetailsSimiliarMovies({
   similarMovies,
@@ -30,18 +30,15 @@ export function MovieDetailsSimiliarMovies({
         {similarMovies
           .slice(0, 7)
           .map((similarMovie: (typeof similarMovies)[0]) => (
-            <Link
-              to={`/movie/${similarMovie.id}`}
+            <MovieDetailsSimiliarMoviesItem
               key={similarMovie.id}
-              className="block"
-            >
-              <div>
-                <img src={similarMovie.poster.url} alt={similarMovie.name} />
-              </div>
-              <div className="text-sm text-gray-500">
-                <p>{similarMovie.name}</p>
-              </div>
-            </Link>
+              movie={{
+                id: similarMovie.id,
+                name: similarMovie.name,
+                year: similarMovie.year ?? 0,
+                poster: similarMovie.poster.url,
+              }}
+            />
           ))}
       </div>
     </div>

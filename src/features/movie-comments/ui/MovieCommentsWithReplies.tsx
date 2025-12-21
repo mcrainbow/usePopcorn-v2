@@ -20,7 +20,7 @@ export default function MovieCommentsWithReplies({
       {hasReplies && (
         <div className="relative pl-11 flex flex-col gap-2 mt-4">
           {/* Вертикальная линия от комментария вниз до конца блока с ответами */}
-          <div className="absolute left-[26px] top-0 bottom-0 w-0.5 bg-border" />
+          <div className="absolute left-[26px] top-[-40px] bottom-0 w-0.5 bg-border" />
 
           {comment.replies.map((reply) => (
             <MovieCommentsWithReplies

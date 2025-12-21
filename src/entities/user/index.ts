@@ -3,6 +3,7 @@ export {
   setUserInformation,
   logOutUser,
   updateUserDisplayName,
+  setInitializing,
 } from './model/userSlice'
 export { createUser } from './api/createUser'
 export { initializeAuth } from './api/initializeAuth'
