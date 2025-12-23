@@ -13,7 +13,7 @@ export function FavouriteMovieCard({
   button?: React.ReactNode
 }) {
   return (
-    <div className="flex relative w-70 group">
+    <div className="flex relative w-70 h-[400px] group">
       <Link
         to={`/movie/${movie.id}`}
         className="flex items-center gap-2 w-full h-full relative overflow-hidden rounded-lg"

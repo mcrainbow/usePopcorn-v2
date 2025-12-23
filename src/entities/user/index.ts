@@ -3,8 +3,11 @@ export {
   setUserInformation,
   logOutUser,
   updateUserDisplayName,
+  updateUserAvatarUrl,
   setInitializing,
 } from './model/userSlice'
+export { default as userSettingsReducer } from './model/userSettingsSlice'
+export { setTheme } from './model/userSettingsSlice'
 export { createUser } from './api/createUser'
 export { initializeAuth } from './api/initializeAuth'
 export { useInitializeAuth } from './model/hooks/useInitializeAuth'

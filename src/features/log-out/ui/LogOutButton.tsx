@@ -1,6 +1,7 @@
 import { Button } from '@shared/components'
 import { useLogOut } from '../model/useLogOut'
 import { cn } from '@shared/lib'
+import { useNavigate } from 'react-router-dom'
 
 export function LogOutButton({
   className,
@@ -9,12 +10,14 @@ export function LogOutButton({
   className?: string
   text?: string
 }) {
+  const navigate = useNavigate()
   const { mutate: logOutMutation } = useLogOut()
+  const handleLogOut = () => {
+    logOutMutation()
+    navigate('/log-in', { replace: true })
+  }
   return (
-    <Button
-      onClick={() => logOutMutation()}
-      className={cn('w-fit py-5', className)}
-    >
+    <Button onClick={handleLogOut} className={cn('w-fit py-5', className)}>
       {text}
     </Button>
   )

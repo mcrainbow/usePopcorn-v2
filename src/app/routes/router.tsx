@@ -5,6 +5,7 @@ import { SignUpPage } from '@pages'
 import { ProfilePage } from '@pages'
 import { ProtectedRouteFromGuest } from './ProtectedRouteFromGuest'
 import { ProtectedRouteFromUser } from './ProtectedRouteFromUser'
+import { AuthChoicePage } from '@pages/auth-choice/ui/AuthChoicePage'
 
 const router = createBrowserRouter([
   {
@@ -52,6 +53,14 @@ const router = createBrowserRouter([
         element: (
           <ProtectedRouteFromUser>
             <SignUpPage />
+          </ProtectedRouteFromUser>
+        ),
+      },
+      {
+        path: '/auth-choice',
+        element: (
+          <ProtectedRouteFromUser>
+            <AuthChoicePage />
           </ProtectedRouteFromUser>
         ),
       },

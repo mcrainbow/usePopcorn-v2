@@ -2,8 +2,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { logInUserAPI } from '../api/logInResponse' // ← Импортируешь функцию
 import { useNavigate } from 'react-router-dom'
-import { getUserInformationAPI } from '../../../entities/user/api/getUserInformation'
-import { setUserInformation } from '../../../entities/user/model/userSlice'
+import { getUserInformationAPI, setUserInformation } from '@entities/user'
 import { useDispatch } from 'react-redux'
 import { toast } from 'react-toastify'
 

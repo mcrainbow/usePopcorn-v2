@@ -13,3 +13,4 @@ export {
   TooltipProvider,
 } from './shadcn/tooltip'
 export { BackButton } from './ui/BackButton'
+export { Spinner } from './ui/Spinner'

@@ -1,3 +1,3 @@
-import { THEMES } from '../constants/constants'
-
-export type Theme = (typeof THEMES)[keyof typeof THEMES]
+// Реэкспорт для обратной совместимости
+export type { Theme } from '@shared/lib'
+export { THEMES } from '@shared/lib'

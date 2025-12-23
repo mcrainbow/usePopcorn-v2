@@ -1,4 +1,4 @@
-import type { RootState } from '@/app/store/store'
+import type { RootState } from '@app/store/store'
 import { type MovieDetails } from '@entities/movies'
 import {
   MovieActorsSection,
@@ -12,7 +12,7 @@ import {
   StarRatingWrapper,
   useGetUserMovieRating,
 } from '@features/movie-raiting'
-import MovieCommentsWrapper from '../../../features/movie-comments/ui/MovieCommentsWrapper'
+import { MovieCommentsWrapper } from '@features/movie-comments'
 import { ToastContainer } from 'react-toastify'
 
 export function MovieDetailsCard({

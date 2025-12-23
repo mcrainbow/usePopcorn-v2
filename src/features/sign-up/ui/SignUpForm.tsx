@@ -1,34 +1,55 @@
-import { useState } from 'react'
 import { useSignUp } from '../model/useSignUp'
 import { Input, Button } from '@shared/components'
-import { ToastContainer } from 'react-toastify'
+import { toast, ToastContainer } from 'react-toastify'
 import { Link } from 'react-router-dom'
+
+import { useForm } from 'react-hook-form'
+
+type Inputs = {
+  email: string
+  password: string
+}
 
 export function SignUpForm() {
   const { mutate: signUp, isPending } = useSignUp()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    signUp({ email, password })
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<Inputs>()
+
+  const onSubmit = (data: Inputs) => {
+    if (errors.email) {
+      toast.error('Email is required')
+    }
+    if (errors.password) {
+      toast.error('Password is required')
+    }
+    if (!data.email || !data.password) {
+      toast.error('Заполни все поля')
+      return
+    }
+    signUp(data)
   }
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex flex-col gap-4 w-full"
+      >
         <Input
           type="email"
           placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
           className="py-5 text-xl"
+          {...register('email', { required: true })}
         />
         <Input
           type="password"
           placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
           className="py-5 text-xl"
+          {...register('password', { required: true, minLength: 8 })}
         />
         <Button
           type="submit"

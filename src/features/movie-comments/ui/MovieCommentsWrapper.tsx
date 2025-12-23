@@ -3,7 +3,7 @@ import { buildCommentTree } from '../model/utils/buildCommentTree'
 import MovieCommentsWithReplies from './MovieCommentsWithReplies'
 import { CreateCommentForm } from './CreateCommentForm'
 
-export default function MovieCommentsWrapper({ movieId }: { movieId: number }) {
+export function MovieCommentsWrapper({ movieId }: { movieId: number }) {
   const { data, isLoading, error } = useGetMovieComments(movieId)
 
   const commentTree = buildCommentTree(data ?? [])

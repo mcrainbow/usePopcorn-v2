@@ -1,9 +1,11 @@
 import { userReducer } from '@entities/user'
+import { userSettingsReducer } from '@entities/user'
 import { configureStore } from '@reduxjs/toolkit'
 
 const store = configureStore({
   reducer: {
     user: userReducer,
+    userSettings: userSettingsReducer,
   },
 })
 

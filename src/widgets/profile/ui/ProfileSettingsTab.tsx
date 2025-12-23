@@ -1,5 +1,5 @@
-import { LogOutButton } from '../../../features/log-out'
-import { ThemeSwitcherButton } from '../../../features/theme-switcher'
+import { LogOutButton } from '@features/log-out'
+import { ThemeSwitcherButton } from '@features/theme-switcher'
 
 export function ProfileSettingsTab() {
   return (

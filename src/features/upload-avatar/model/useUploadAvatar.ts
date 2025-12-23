@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { uploadAvatar } from '../api/uploadAvatar'
 import { updateAvatarUrl } from '../api/updateAvatarUrl'
 import { useDispatch } from 'react-redux'
-import { updateUserAvatarUrl } from '@entities/user/model/userSlice'
+import { updateUserAvatarUrl } from '@entities/user'
 
 type UploadAvatarParams = {
   userId: string

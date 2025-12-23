@@ -1,14 +1,35 @@
 import { fetchUserFavouriteMovies } from '@entities/movies'
-import { useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery } from '@tanstack/react-query'
 
 export function useFetchUserFavouriteMovies(userId: string) {
-  const { data, isLoading, error } = useQuery({
+  const {
+    data,
+    isLoading,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isFetching,
+  } = useInfiniteQuery({
     queryKey: ['favourite-movies', userId],
-    queryFn: () => {
-      return fetchUserFavouriteMovies(userId)
+    queryFn: ({ pageParam = 0 }) => {
+      return fetchUserFavouriteMovies(userId, pageParam)
     },
     enabled: !!userId, // Запрос выполнится только если userId не пустой
+    initialPageParam: 0,
+    getNextPageParam: (lastPage) => lastPage.nextPage,
   })
 
-  return { data, isLoading, error }
+  // Объединяем все страницы в один массив фильмов
+  const allMovies = data?.pages.flatMap((page) => page.movies) ?? []
+
+  return {
+    data: allMovies,
+    isLoading,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isFetching,
+  }
 }

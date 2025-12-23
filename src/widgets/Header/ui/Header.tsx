@@ -23,7 +23,7 @@ export default function Header() {
           ) : (
             <Button variant="default" className="cursor-pointer">
               <Link
-                to="/log-in"
+                to="/auth-choice"
                 className="cursor-pointer font-bold text-gray-900"
               >
                 Войти
